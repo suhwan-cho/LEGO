@@ -6,6 +6,7 @@
 <a href="https://kimsj0302.github.io/kimsj0302_academic/">Soongjin Kim</a><sup>*</sup>&nbsp;&nbsp;
 Jicheol Park&nbsp;&nbsp;
 Taegyu Lim<br>
+<b>ICLR 2027</b><br>
 GenGenAI<br>
 <sub><sup>*</sup>Equal contribution</sub>
 </p>
@@ -25,10 +26,10 @@ We are polishing the code and will release it soon.
 
 ## Citation
 ```bibtex
-@article{cho2026lego,
+@article{cho2027lego,
   title   = {LEGO: A Lifting-Free Approach for Exocentric-to-Egocentric Video Generation},
   author  = {Cho, Suhwan and Choi, Yonwoo and Kim, Soongjin and Park, Jicheol and Lim, Taegyu},
-  journal = {arXiv preprint arXiv:2610.12442},
-  year    = {2026}
+  journal = {International Conference on Learning Representations},
+  year    = {2027}
 }
 ```
