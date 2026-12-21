@@ -68,14 +68,15 @@ bash scripts/eval.sh --dataset egohumans    # also: egobody, nymeria
 This generates the clips, scores them and writes `results/lego/results_table.txt`, which shows
 the paper's numbers next to the re-run:
 
-| Set | PSNR↑ | SSIM↑ | LPIPS↓ | CLIP-I↑ | FVD↓ | TF↑ | MS↑ | DD↑ |
-|---|---|---|---|---|---|---|---|---|
-| Ego-Exo4D, seen | 20.28 | 0.689 | 0.310 | 0.925 | 155.56 | 0.976 | 0.989 | 0.992 |
-| Ego-Exo4D, unseen | 15.91 | 0.505 | 0.504 | 0.897 | 404.77 | 0.977 | 0.991 | 1.000 |
-| EgoHumans | 15.52 | 0.530 | 0.545 | 0.819 | 332.41 | 0.968 | 0.985 | 1.000 |
-| Nymeria | 15.23 | 0.534 | 0.561 | 0.821 | 210.27 | 0.977 | 0.992 | 1.000 |
+| Set | PSNR↑ | SSIM↑ | LPIPS↓ | CLIP-I↑ | FVD↓ |
+|---|---|---|---|---|---|
+| Seen | 20.28 | 0.689 | 0.310 | 0.925 | 155.56 |
+| Unseen | 15.91 | 0.505 | 0.504 | 0.897 | 404.77 |
+| EgoHumans | 15.52 | 0.530 | 0.545 | 0.819 | 332.41 |
+| Nymeria | 15.23 | 0.534 | 0.561 | 0.821 | 210.27 |
 
-Options, cost and the exact protocol are in [docs/EVAL_PROTOCOL.md](docs/EVAL_PROTOCOL.md).
+The other criteria, the options and the exact protocol are in
+[docs/EVAL_PROTOCOL.md](docs/EVAL_PROTOCOL.md).
 
 ## Training
 
@@ -85,9 +86,7 @@ Under company policy we cannot release the training code.
 ## Acknowledgements
 
 This code builds on [EgoX](https://github.com/DAVIAN-Robotics/EgoX),
-[LVSM](https://github.com/haian-jin/LVSM), [Wan2.1](https://github.com/Wan-Video/Wan2.1),
-[SAM2](https://github.com/facebookresearch/sam2), [DINOv3](https://github.com/facebookresearch/dinov3),
-[VBench](https://github.com/Vchitect/VBench) and [cd-fvd](https://github.com/songweig/content-debiased-fvd).
+[LVSM](https://github.com/haian-jin/LVSM), [Wan2.1](https://github.com/Wan-Video/Wan2.1).
 
 ## Citation
 
