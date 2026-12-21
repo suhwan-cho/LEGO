@@ -83,4 +83,10 @@ re-runs). Across machines the bf16 attention differs at the 1e-2 relative level,
 VAE amounts to a mean absolute latent difference of about 0.05 (latent std ~1); expect the
 benchmark numbers to move within run-to-run noise when the conditions are rebuilt on other hardware.
 The two clips in `example/egoexo4d/` come with the conditions of the paper run, so a rebuild can
-be compared with them (README, *Quick start*).
+be compared with them:
+
+```bash
+python tools/precompute.py --split unseen --split_dir example/egoexo4d --out results/example_conditions
+python infer.py --meta_data_file example/egoexo4d/meta_infer.json \
+    --conditions results/example_conditions --out results/example_rebuilt
+```

@@ -616,14 +616,14 @@ def _missing_conditions(split, conditions, clips):
                                     for k, ext in kinds.items())]
 
 
-def _ensure_conditions(split, clips, conditions, gpus, log_dir, synthesizer):
+def _ensure_conditions(split, clips, conditions, gpus, log_dir, synthesizer, model_path):
     miss = _missing_conditions(split, conditions, clips)
     if not miss:
         log(f"[{split}] conditions present for all {len(clips)} clips in {conditions}")
         return
     log(f"[{split}] building conditions for {len(miss)} clips on GPUs {gpus} (tools/precompute.py) ...")
     rc = _shard_run(lambda i, n: [sys.executable, "tools/precompute.py", "--split", split, "--out", conditions,
-                                  "--f_ckpt", synthesizer, "--only", ",".join(miss),
+                                  "--f_ckpt", synthesizer, "--vae_path", model_path, "--only", ",".join(miss),
                                   "--shard", str(i), "--num_shards", str(n)],
                     gpus, log_dir, f"precompute_{split}")
     still = _missing_conditions(split, conditions, clips)
@@ -695,7 +695,7 @@ def cmd_run(args):
             busy = [g for g in gpus if _gpu_mem_used(g) > 30000]
             if busy:
                 log(f"WARNING: GPU(s) {busy} already hold >30 GB; generation needs >= 80 GB VRAM per GPU")
-            _ensure_conditions(s, clips[:args.subset] if args.subset else clips, conditions, gpus, log_dir, args.synthesizer)
+            _ensure_conditions(s, clips[:args.subset] if args.subset else clips, conditions, gpus, log_dir, args.synthesizer, args.model_path)
             meta_p, n_entries = cmd_infer_meta(argparse.Namespace(set=s))
             _run_inference(s, meta_p, n_entries, gpus, out_dir, args.subset, lora, args.model_path, conditions, log_dir)
         cmd_eval(argparse.Namespace(set=s, gen_dir=str(out_dir), out=str(out / f"results_{s}.txt"),

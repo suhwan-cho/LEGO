@@ -138,9 +138,18 @@ there.
 
 ```bash
 bash scripts/eval.sh --dataset egoexo4d                      # everything, both sets
+bash scripts/eval.sh --sets unseen --metrics image,video     # one set, some criteria
 python eval.py eval --set unseen --gen_dir results/lego/unseen --metrics image,object,video \
        --gpus 0,1,2,3 --out results/lego/results_unseen.txt   # score an existing directory
 ```
+
+- `scripts/eval.sh` builds the missing conditions, generates the missing clips (nothing is
+  regenerated) and scores them. It uses every GPU of the machine; restrict it with
+  `export GPUS=0,1,2,3`.
+- Generation is the expensive part: about 14 minutes per clip on an H200, about 110 GPU-hours for
+  the 488 Ego-Exo4D clips.
+- The object criteria use the gated DINOv3 weights: accept the licence on Hugging Face and run
+  `huggingface-cli login` first.
 
 - Image criteria are sharded over GPUs per clip; FVD and VBench run on the whole set. The result
   does not depend on the number of GPUs.
