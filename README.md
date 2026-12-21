@@ -35,8 +35,7 @@ Generation needs a GPU with at least 80 GB of VRAM.
 
 ## Weights
 
-The weights are downloaded to `checkpoints/` on the first run. `python -m core.weights` fetches
-them in advance.
+The weights are downloaded to `checkpoints/` on the first run.
 
 | Weights | Source | Size |
 |---|---|---|
@@ -52,8 +51,7 @@ python infer.py --meta_data_file example/egoexo4d/meta_infer.json \
     --conditions example/egoexo4d/conditions --out results/example
 ```
 
-This generates the two bundled Ego-Exo4D clips with the paper settings, in about 14 minutes per
-clip on an H200. Each output is the 1232x448 canvas `[input exo | generated ego]`.
+This generates the two bundled Ego-Exo4D clips with the paper settings. Each output is the 1232x448 canvas `[input exo | generated ego]`.
 
 To run LEGO on your own videos, see [docs/DATA.md](docs/DATA.md#your-own-videos).
 
