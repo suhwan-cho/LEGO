@@ -8,7 +8,7 @@ Jicheol Park&nbsp;&nbsp;
 Taegyu Lim
 </p>
 
-<h3 align="center"><a href="https://iclr.cc/Conferences/2027">ICLR 2027</a></h3>
+<h3 align="center">ICLR 2027</a></h3>
 
 <p align="center">
 GenGenAI<br>
