@@ -1,0 +1,40 @@
+# --- large / machine-local artifacts (published on Hugging Face) ---
+checkpoints/
+data/
+results/
+logs/
+.hf_cache
+.hf_cache/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.pkl
+*.mp4
+
+# --- datasets: only the recipe metadata is versioned; videos come from tools/build_dataset.py / the
+#     original datasets (docs/DATA.md) ---
+dataset/**/videos
+dataset/**/videos/
+dataset/**/captions/
+dataset/**/cache/
+dataset/**/meta_infer.json
+dataset/**/meta_with_uid.recipe.json
+
+# --- keep the bundled example (2 clips + their precomputed conditions) ---
+!example/**
+!example/**/*.mp4
+!example/**/*.npy
+
+# --- environments / tooling ---
+.venv*/
+venv*/
+__pycache__/
+*.egg-info/
+build/
+.vscode/
+.idea/
+tmp/
+tmp_*

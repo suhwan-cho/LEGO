@@ -1,0 +1,37 @@
+# LEGO inference and evaluation. Tested with Python 3.10, CUDA 12.1.
+# Install torch first:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+diffusers==0.34.0
+transformers==4.57.6
+accelerate==1.5.2
+peft==0.17.1
+safetensors==0.8.0
+huggingface_hub
+ftfy                  # prompt cleaning inside the diffusers Wan pipeline
+sentencepiece
+protobuf
+numpy==2.2.6
+opencv-python==4.11.0.86
+scikit-image==0.25.2
+scipy==1.15.3
+einops==0.8.2
+imageio==2.37.3
+imageio-ffmpeg==0.6.0
+pillow
+tqdm
+typing_extensions
+# Evaluation (docs/EVAL_PROTOCOL.md). The object criteria need SAM2 + DINOv3 (gated on the Hub:
+# accept the licence and `huggingface-cli login`).
+lpips==0.1.4
+cd-fvd==0.1.1
+av==17.1.0            # video decoding inside cd-fvd (torchvision.io)
+sam2==1.1.0
+# VBench (Temporal Flickering / Motion Smoothness / Dynamic Degree). The vbench package pins
+# transformers==4.33.2 and numpy<2, which the generator cannot use, so it is installed without its
+# metadata:  pip install --no-deps vbench==0.1.5   (the packages it actually needs are listed here)
+easydict
+omegaconf
+decord==0.6.0
+# Captioning your own clips (tools/caption.py) uses Qwen2.5-VL through transformers (no extra package).
+# Building the Ego-Exo4D clips (tools/build_dataset.py)
+ego4d

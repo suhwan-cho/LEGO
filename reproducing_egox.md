@@ -15,9 +15,9 @@ paper's object **seen** row, which no protocol variant in an exhaustive sweep ca
 produce from the released weights; it is treated as a literature reference (see
 [§6](#6-calibration-results)).
 
-- Scoring implementation: [`eval.py`](../eval.py) (single file)
-- Frozen protocol config: the JSON block in [§4](#4-step-2--scoring) (self-contained — no external file required)
-- Per-condition calibration sweeps: `results/eval/EgoX_official/calibration_sweeps.txt`
+- Scoring implementation: [`eval.py`](eval.py) and [`core/eval/`](core/eval/)
+- Frozen protocol: the defaults of that code, summarised in [§4](#4-step-2--scoring) (no external file required)
+- The same protocol, as it is used for LEGO: [`docs/EVAL_PROTOCOL.md`](docs/EVAL_PROTOCOL.md)
 
 ## Contents
 
@@ -34,7 +34,9 @@ produce from the released weights; it is treated as a literature reference (see
 
 ## 1. Requirements
 
-Two Python environments are used (VBench's pins conflict with the main environment):
+The calibration used two Python environments (VBench's pins conflict with the main environment).
+The single environment of the [README](README.md), with `pip install --no-deps vbench==0.1.5`,
+gives the same VBench values:
 
 | Environment | Purpose | Key packages |
 |---|---|---|
@@ -61,10 +63,10 @@ Evaluation uses two Ego-Exo4D splits, each described by a metadata JSON plus per
 videos (49 frames, 30 fps):
 
 ```
-dataset/
-  meta_seen.json            # 388 clips from validation segments of training takes
-  meta_unseen.json          # 100 clips from held-out takes
-  val/{seen,unseen}/videos/<clip>/
+dataset/val/
+  seen/meta_with_uid.json   # 388 clips from validation segments of training takes
+  unseen/meta_with_uid.json # 100 clips from held-out takes
+  {seen,unseen}/videos/<clip>/
     exo.mp4                 # 784x448 exocentric input
     ego.mp4                 # 448x448 egocentric ground truth
 ```
@@ -73,6 +75,9 @@ The metadata carries, per clip, the exo camera intrinsics/extrinsics and per-fra
 extrinsics used by GGA at inference time.
 
 ## 3. Step 1 — Generation with the official weights
+
+This step runs the [EgoX repository](https://github.com/DAVIAN-Robotics/EgoX) with its released
+weights; the `infer.py` of this repository generates with LEGO only.
 
 Official inference configuration (fixed; this is what the paper reports):
 LoRA rank 256, **GGA attention bias on**, `cos_sim_scaling_factor 3.0`,
@@ -105,18 +110,18 @@ python eval.py eval \
 - **No configuration file is needed.** The calibrated protocol of §5 — the all-pairs
   τ = 0.9 object matching of §5.2 (protocol v4), bbox-center Location Error, bbox IoU,
   bbox-aligned-mask-IoU Contour, per-clip aggregation, and the fixed Dynamic-Degree
-  RAFT threshold 2.0 — is **built into `eval.py` as its defaults**
-  (`PROTOCOL_DEFAULT` at the top of the file). Running the command above reproduces
-  every number in this document as-is. An optional `results/eval/protocol.json` can
-  override individual fields for protocol experiments, but is not required.
+  RAFT threshold 2.0 — is **built into the code as its defaults**
+  (`PROTOCOL` in `core/eval/object_aggregate.py`, `DYNDEG_FIXED_THRES` in `eval.py`).
+  Running the command above reproduces every number in this document as-is.
 - Image metrics shard per clip across the listed GPUs; FVD and VBench run once over the
   full set. Object metrics are a two-stage pipeline (§5.2): raw pair records are
   extracted once per video (auto-run and GPU-sharded by `eval.py` if absent, cached
-  under `results/eval/objsweep_full/`), then aggregated with the frozen v4 definition.
+  under `object_records/` next to the generated videos), then aggregated with the frozen v4 definition.
   Sharding does not change the numbers.
 - Outputs: a human-readable table with the paper baselines and per-metric deltas
   (`results_*.txt`) and machine-readable `results_*.json` (object raw records live in
-  `results/eval/objsweep_full/`, reusable without re-running SAM2).
+  `object_records/`, reusable without re-running SAM2). The table also carries the
+  VBench scores of the generated egocentric view alone, which the LEGO paper uses in its Table 1.
 
 ## 5. Metric specifications
 
@@ -189,11 +194,11 @@ several pairs).
 **(5) Aggregate**: correspondences → per-clip mean → mean over clips. Clips with zero
 matches are excluded (the participating clip count is recorded in the JSON).
 
-Extraction and aggregation are two separate stages: `scripts/obj_cache_extract.py`
+Extraction and aggregation are two separate stages: `core/eval/object_extract.py`
 writes 16 raw fields for every candidate pair to
-`results/eval/objsweep_full/<dataset>.vD_big.s<shard>.npy` (SAM2 masks are cached
-per segmentation variant under `checkpoints/eval/segvar_cache/`), and
-`scripts/obj_aggregate_v4.py` holds the frozen v4 definition and produces the three
+`object_records/<set>.vD_big.s<shard>.npy` (SAM2 masks are cached
+per segmentation variant under `checkpoints/eval/sam2_cache/`), and
+`core/eval/object_aggregate.py` holds the frozen v4 definition and produces the three
 numbers. `eval.py --metrics object` runs both automatically, so any change of feature /
 τ / matching / aggregation can be re-derived **without re-running SAM2**.
 
@@ -201,9 +206,9 @@ numbers. `eval.py --metrics object` runs both automatically, so any change of fe
 
 | Metric | Specification |
 |---|---|
-| FVD | `cd-fvd` package (the implementation the paper cites), **I3D** backbone, `resolution=224`, `sequence_length=16` (the first 16 frames of each video, stride 1); generated = ego crop, GT = ego original; full-set statistics, seed 42 |
+| FVD | `cd-fvd` package (the implementation the paper cites), **I3D** backbone, `resolution=224`, `sequence_length=16` (one 16-frame window per video, stride 1, its start drawn by the package with the fixed seed); generated = ego crop, GT = ego original; full-set statistics, seed 42 |
 | Temporal Flickering, Motion Smoothness | VBench, scored on the **full 1232×448 canvas**. Full-canvas outputs are used as-is; ego-only outputs are composed as `[input exo | generated ego]` (exo resized to 784×448, INTER_AREA) |
-| Dynamic Degree | VBench with one patch: recent VBench scales the RAFT flow threshold with resolution, which does not reproduce the paper (0.77 vs 0.989). We restore the legacy behavior with a **fixed threshold of 2.0** (`protocol.json → dyndeg_fixed_thres`). The other two VBench metrics are unpatched |
+| Dynamic Degree | VBench with one patch: recent VBench scales the RAFT flow threshold with resolution, which does not reproduce the paper (0.77 vs 0.989). We restore the legacy behavior with a **fixed threshold of 2.0** (`DYNDEG_FIXED_THRES` in `eval.py`). The other two VBench metrics are unpatched |
 
 ## 6. Calibration results
 
@@ -294,7 +299,6 @@ box_nms_thresh=0.7, crop_n_layers=0, min_mask_region_area=2000, multimask_output
 - This protocol reproduces the paper's *evaluation*; it does not claim the authors used
   byte-identical code. Where the paper under-specifies (object matching details,
   eq. 11 vs its reported value, VBench version behavior), we adopted the variant that
-  reproduces the reported numbers and documented every rejected alternative in
-  `calibration_sweeps.txt`.
+  reproduces the reported numbers.
 - All numbers in §6 are on the unseen split; the same protocol applies unchanged to the
   seen split.
