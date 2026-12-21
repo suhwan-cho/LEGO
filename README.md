@@ -31,17 +31,11 @@ pip install -r requirements.txt
 pip install --no-deps vbench==0.1.5    # evaluation only
 ```
 
-Generation needs a GPU with at least 80 GB of VRAM.
+Generation needs a GPU with **at least 80 GB of VRAM**.
 
 ## Weights
 
 The weights are downloaded to `checkpoints/` on the first run.
-
-| Weights | Size |
-|---|---|
-| View synthesizer | 0.7 GB |
-| Generator LoRA | 3.4 GB |
-| Wan2.1-I2V-14B-480P | 85 GB |
 
 ```
 checkpoints/
@@ -51,8 +45,6 @@ checkpoints/
 └── pretrained_model/
     └── Wan2.1-I2V-14B-480P-Diffusers/
 ```
-
-If you already have Wan2.1, pass its directory with `--model_path`.
 
 ## Inference
 
