@@ -85,8 +85,11 @@ Under company policy we cannot release the training code.
 
 ## Acknowledgements
 
-This code builds on [EgoX](https://github.com/DAVIAN-Robotics/EgoX),
-[LVSM](https://github.com/haian-jin/LVSM), [Wan2.1](https://github.com/Wan-Video/Wan2.1).
+This codebase is inspired by or partly uses code from the following repositories:
+
+- [EgoX](https://github.com/DAVIAN-Robotics/EgoX) for the exocentric-to-egocentric video pipeline and the benchmark splits.
+- [LVSM](https://github.com/haian-jin/LVSM) for the view synthesizer architecture and its pretrained checkpoint.
+- [Wan2.1](https://github.com/Wan-Video/Wan2.1) for the base video generation model.
 
 ## Citation
 
