@@ -6,7 +6,7 @@
 <a href="https://kimsj0302.github.io/kimsj0302_academic/">Soongjin Kim</a><sup>*</sup>&nbsp;&nbsp;
 Jicheol Park&nbsp;&nbsp;
 Taegyu Lim<br>
-<b>ICLR 2027</b><br>
+<img src="assets/iclr2027.svg" height="32" alt="ICLR 2027"><br>
 GenGenAI<br>
 <sub><sup>*</sup>Equal contribution</sub>
 </p>
@@ -37,10 +37,20 @@ Generation needs a GPU with at least 80 GB of VRAM.
 
 The weights are downloaded to `checkpoints/` on the first run.
 
-| Weights | Source | Size |
-|---|---|---|
-| View synthesizer and generator LoRA | [suhwan-cho/lego](https://huggingface.co/suhwan-cho/lego) | 4 GB |
-| Wan2.1-I2V-14B-480P | [Wan-AI](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers) | 85 GB |
+| Weights | Size |
+|---|---|
+| View synthesizer | 0.7 GB |
+| Generator LoRA | 3.4 GB |
+| Wan2.1-I2V-14B-480P | 85 GB |
+
+```
+checkpoints/
+├── lego/
+│   ├── synthesizer.pt
+│   └── dit_lora.safetensors
+└── pretrained_model/
+    └── Wan2.1-I2V-14B-480P-Diffusers/
+```
 
 If you already have Wan2.1, pass its directory with `--model_path`.
 
