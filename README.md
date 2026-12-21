@@ -5,8 +5,12 @@
 <a href="https://yc4ny.github.io/">Yonwoo Choi</a><sup>*</sup>&nbsp;&nbsp;
 <a href="https://kimsj0302.github.io/kimsj0302_academic/">Soongjin Kim</a><sup>*</sup>&nbsp;&nbsp;
 Jicheol Park&nbsp;&nbsp;
-Taegyu Lim<br>
-<img src="assets/iclr2027.svg" height="32" alt="ICLR 2027"><br>
+Taegyu Lim
+</p>
+
+<h3 align="center"><a href="https://iclr.cc/Conferences/2027">ICLR 2027</a></h3>
+
+<p align="center">
 GenGenAI<br>
 <sub><sup>*</sup>Equal contribution</sub>
 </p>
