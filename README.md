@@ -41,6 +41,11 @@ Generation needs a GPU with **at least 80 GB of VRAM**.
 
 The weights are downloaded to `checkpoints/` on the first run.
 
+If the automatic download fails, get them manually from [Hugging Face](https://huggingface.co/suhwan-cho/lego/tree/main) and place them in `checkpoints/lego/`:
+
+```bash
+huggingface-cli download suhwan-cho/lego --local-dir checkpoints/lego
+```
 ```
 checkpoints/
 ├── lego/
