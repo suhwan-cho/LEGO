@@ -8,7 +8,7 @@ Jicheol Park&nbsp;&nbsp;
 Taegyu Lim
 </p>
 
-<h3 align="center">ICLR 2027</a></h3>
+<h2 align="center">ICLR 2027</a></h3>
 
 <p align="center">
 GenGenAI<br>
@@ -72,14 +72,7 @@ bash scripts/eval.sh --dataset egohumans    # also: egobody, nymeria
 ```
 
 This generates the clips, scores them and writes `results/lego/results_table.txt`, which shows
-the paper's numbers next to the re-run:
-
-| Set | PSNR↑ | SSIM↑ | LPIPS↓ | CLIP-I↑ | FVD↓ |
-|---|---|---|---|---|---|
-| Seen | 20.28 | 0.689 | 0.310 | 0.925 | 155.56 |
-| Unseen | 15.91 | 0.505 | 0.504 | 0.897 | 404.77 |
-| EgoHumans | 15.52 | 0.530 | 0.545 | 0.819 | 332.41 |
-| Nymeria | 15.23 | 0.534 | 0.561 | 0.821 | 210.27 |
+the paper's numbers next to the re-run.
 
 The other criteria, the options and the exact protocol are in
 [docs/EVAL_PROTOCOL.md](docs/EVAL_PROTOCOL.md).
@@ -112,4 +105,5 @@ This codebase is inspired by or partly uses code from the following repositories
 [CC-BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). See the [LICENSE](LICENSE) file.
 
 **Patent.** Application **No. 10-2026-0182052**, filed on 22 September 2026 by [GenGenAI](https://gengen.ai/).
+
 For commercial use, please contact GenGenAI.
