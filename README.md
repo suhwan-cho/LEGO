@@ -109,8 +109,7 @@ This codebase is inspired by or partly uses code from the following repositories
 ```
 
 ## License
-
-The code is released under the MIT License (see `LICENSE`).
+[CC-BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). See the [LICENSE](LICENSE) file.
 
 **Patent.** Application **No. 10-2026-0182052**, filed on 22 September 2026 by [GenGenAI](https://gengen.ai/).
 For commercial use, please contact GenGenAI.
