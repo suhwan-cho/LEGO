@@ -68,7 +68,7 @@ The benchmark videos cannot be redistributed. Build them first by following
 
 ```bash
 bash scripts/eval.sh --dataset egoexo4d     # seen (388 clips) + unseen (100 clips)
-bash scripts/eval.sh --dataset egohumans    # also: egobody, nymeria
+bash scripts/eval.sh --dataset egohumans    # also: nymeria
 ```
 
 This generates the clips, scores them and writes `results/lego/results_table.txt`, which shows
