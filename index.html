@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -66,7 +66,6 @@ h1{font-family:var(--display);font-stretch:112%;font-weight:760;letter-spacing:-
 .btn svg{width:17px;height:17px;flex:none}
 .btn .ax{font:700 13px/1 var(--body);letter-spacing:.02em}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-color:var(--rule);cursor:default}
-.btn .soon{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--panel);color:var(--muted)}
 
 /* ---------- hero ---------- */
 .hero{margin-top:34px}
@@ -210,10 +209,10 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--rule);color:v
       arXiv</a></li>
     <li><a class="btn" href="https://github.com/suhwan-cho/LEGO" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-      Code <span class="soon">Soon</span></a></li>
+      Code</a></li>
     <li><a class="btn" href="https://huggingface.co/suhwan-cho/lego" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg>
-      Model <span class="soon">Soon</span></a></li>
+      Model</a></li>
   </ul>
 </header>
 
@@ -241,7 +240,7 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--rule);color:v
 
 <section id="abstract" class="prose">
   <h2>Abstract</h2>
-  <p>Generating an egocentric video from a single exocentric recording is a challenging case of novel view synthesis, as the two cameras share little overlap and much of the target view is unobserved. Current state-of-the-art methods reconstruct the scene explicitly by estimating depth, lifting the video into a point cloud, and re-rendering it from the egocentric camera to condition a video diffusion model. This deterministic mapping assigns each pixel to a single reprojected location, which preserves texture but translates depth errors into misplaced content. We ask what a video diffusion model should receive as its condition and propose a lifting-free answer: a learned view synthesizer, an LVSM-style transformer fine-tuned to render the egocentric view directly without depth, point clouds, or reprojection, resolving cross-view correspondence internally. In contrast, its probabilistic mapping averages each region over candidate source locations according to a learned correspondence distribution, preserving structure while fine texture is averaged away. We argue that this trade-off suits a diffusion generator, whose denoising training excels at restoring detail, so an effective condition should prioritize structural alignment over sharpness. This distribution's concentration also yields a per-region confidence, used both to mask low-confidence regions and to guide the generator toward high-confidence areas during early layout-forming denoising steps. Our approach consistently outperforms the state-of-the-art explicit pipeline and generalizes to other datasets without retraining. The synthesizer thus supplies view structure, and the diffusion model its detail.</p>
+  <p>Generating an egocentric video from a single exocentric video is a challenging novel view synthesis task. The two views have little overlap, leaving much of the target view unobserved. Current state-of-the-art methods explicitly reconstruct the scene by estimating depth, lifting the video into a point cloud, and rendering it from the egocentric viewpoint. The resulting render is used to condition a video diffusion model. This deterministic mapping assigns each pixel to a single reprojected location and preserves texture. However, depth errors can cause pixels to be projected to incorrect locations. We propose a lifting-free approach that uses a learned view synthesizer to produce the conditioning render for the video diffusion model. We fine-tune an LVSM-style transformer to render the egocentric view directly. The synthesizer learns cross-view correspondence through the rendering loss without depth estimation, point-cloud construction, or reprojection. In contrast, its probabilistic mapping averages each region over candidate source locations according to a learned correspondence distribution, which keeps structure but averages away fine texture. A diffusion model can recover fine details from a blurred condition. We therefore argue that spatial alignment is more important than sharpness for conditioning the model. This distribution's concentration also yields a per-region confidence, used both to mask low-confidence regions and to guide the generator toward high-confidence areas during early layout-forming denoising steps. Our approach consistently outperforms the state-of-the-art explicit pipeline and generalizes to other datasets without retraining.</p>
 </section>
 
 <section id="idea">
@@ -352,25 +351,23 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--rule);color:v
       </thead>
       <tbody>
         <tr class="group"><td colspan="9">Seen scenes</td></tr>
-        <tr><td>Exo2Ego-V</td><td>14.53</td><td>0.384</td><td>0.569</td><td>0.774</td><td>622.47</td><td>0.960</td><td>0.966</td><td>0.985</td></tr>
-        <tr><td>TrajectoryCrafter</td><td>13.05</td><td>0.375</td><td>0.606</td><td>0.780</td><td>546.09</td><td>0.960</td><td>0.980</td><td>0.947</td></tr>
-        <tr><td>Wan Fun Control</td><td>12.25</td><td>0.463</td><td>0.617</td><td>0.810</td><td>595.07</td><td>0.968</td><td>0.980</td><td>0.901</td></tr>
-        <tr><td>Wan VACE</td><td>12.95</td><td>0.413</td><td>0.626</td><td>0.829</td><td>508.69</td><td><b>0.989</b></td><td><b>0.994</b></td><td>0.673</td></tr>
-        <tr><td>EgoX</td><td>16.05</td><td>0.556</td><td>0.498</td><td>0.896</td><td>184.47</td><td>0.977</td><td>0.990</td><td>0.974</td></tr>
-        <tr><td>EgoX<sup>†</sup></td><td>15.57</td><td>0.556</td><td>0.466</td><td>0.903</td><td>197.95</td><td>0.985</td><td>0.993</td><td><b>0.990</b></td></tr>
-        <tr class="ours"><td><b>LEGO</b></td><td><b>20.28</b></td><td><b>0.689</b></td><td><b>0.310</b></td><td><b>0.925</b></td><td><b>155.56</b></td><td><b>0.989</b></td><td><b>0.994</b></td><td>0.987</td></tr>
+        <tr><td>Exo2Ego-V<sup>†</sup></td><td>15.19</td><td>0.568</td><td>0.558</td><td>0.820</td><td>682.58</td><td>0.911</td><td>0.923</td><td><b>1.000</b></td></tr>
+        <tr><td>TrajectoryCrafter</td><td>13.24</td><td>0.366</td><td>0.636</td><td>0.783</td><td>707.50</td><td>0.963</td><td>0.985</td><td>0.982</td></tr>
+        <tr><td>Wan Fun Control</td><td>13.16</td><td>0.454</td><td>0.605</td><td>0.848</td><td>428.59</td><td>0.949</td><td>0.983</td><td><b>1.000</b></td></tr>
+        <tr><td>Wan VACE</td><td>13.83</td><td>0.501</td><td>0.584</td><td>0.866</td><td>338.07</td><td>0.971</td><td>0.982</td><td>0.992</td></tr>
+        <tr><td>EgoX</td><td>15.48</td><td>0.562</td><td>0.479</td><td>0.905</td><td>195.31</td><td>0.968</td><td>0.986</td><td>0.995</td></tr>
+        <tr class="ours"><td><b>LEGO</b></td><td><b>20.28</b></td><td><b>0.689</b></td><td><b>0.310</b></td><td><b>0.925</b></td><td><b>155.56</b></td><td><b>0.976</b></td><td><b>0.989</b></td><td>0.992</td></tr>
         <tr class="group"><td colspan="9">Unseen scenes</td></tr>
-        <tr><td>Exo2Ego-V</td><td>12.70</td><td>0.439</td><td>0.597</td><td>0.679</td><td>1283.50</td><td>0.971</td><td>0.976</td><td>0.978</td></tr>
-        <tr><td>TrajectoryCrafter</td><td>12.24</td><td>0.297</td><td>0.619</td><td>0.778</td><td>821.71</td><td>0.966</td><td>0.984</td><td>0.944</td></tr>
-        <tr><td>Wan Fun Control</td><td>13.59</td><td>0.439</td><td>0.604</td><td>0.799</td><td>968.78</td><td>0.971</td><td>0.985</td><td>0.944</td></tr>
-        <tr><td>Wan VACE</td><td>12.17</td><td>0.345</td><td>0.638</td><td>0.820</td><td>1045.45</td><td><b>0.995</b></td><td><b>0.996</b></td><td>0.427</td></tr>
-        <tr><td>EgoX</td><td>14.38</td><td>0.457</td><td>0.552</td><td>0.877</td><td>440.64</td><td>0.981</td><td>0.992</td><td>0.989</td></tr>
-        <tr><td>EgoX<sup>†</sup></td><td>13.53</td><td>0.437</td><td>0.542</td><td>0.886</td><td>455.06</td><td>0.986</td><td>0.994</td><td>0.990</td></tr>
-        <tr class="ours"><td><b>LEGO</b></td><td><b>15.91</b></td><td><b>0.505</b></td><td><b>0.504</b></td><td><b>0.897</b></td><td><b>404.77</b></td><td>0.990</td><td>0.995</td><td><b>1.000</b></td></tr>
+        <tr><td>Exo2Ego-V<sup>†</sup></td><td>13.89</td><td>0.471</td><td>0.625</td><td>0.797</td><td>947.33</td><td>0.893</td><td>0.908</td><td><b>1.000</b></td></tr>
+        <tr><td>TrajectoryCrafter</td><td>12.84</td><td>0.311</td><td>0.655</td><td>0.758</td><td>896.78</td><td>0.966</td><td>0.988</td><td>0.970</td></tr>
+        <tr><td>Wan Fun Control</td><td>12.54</td><td>0.377</td><td>0.641</td><td>0.837</td><td>639.26</td><td>0.950</td><td>0.985</td><td><b>1.000</b></td></tr>
+        <tr><td>Wan VACE</td><td>13.04</td><td>0.419</td><td>0.637</td><td>0.839</td><td>873.49</td><td><b>0.977</b></td><td><b>0.994</b></td><td><b>1.000</b></td></tr>
+        <tr><td>EgoX</td><td>13.57</td><td>0.448</td><td>0.553</td><td>0.894</td><td>490.44</td><td>0.969</td><td>0.989</td><td>0.990</td></tr>
+        <tr class="ours"><td><b>LEGO</b></td><td><b>15.91</b></td><td><b>0.505</b></td><td><b>0.504</b></td><td><b>0.897</b></td><td><b>404.77</b></td><td><b>0.977</b></td><td>0.991</td><td><b>1.000</b></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tnote">Rows without a mark are quoted from the EgoX paper. <sup>†</sup>The released EgoX checkpoint rerun under our evaluation code. TF, MS, and DD are the VBench temporal flickering, motion smoothness, and dynamic degree scores.</p>
+  <p class="tnote">All baselines are run by us, and EgoX is retrained with the same training settings as LEGO. <sup>†</sup>Exo2Ego-V takes four synchronized exocentric views as input, whereas every other method takes one. TF, MS, and DD are the VBench temporal flickering, motion smoothness, and dynamic degree scores, computed on the generated egocentric frames.</p>
 
   <h3>Generalization to other datasets</h3>
   <div class="tbl-wrap">
@@ -381,15 +378,22 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--rule);color:v
       </thead>
       <tbody>
         <tr class="group"><td colspan="9">EgoHumans</td></tr>
-        <tr><td>EgoX<sup>†</sup></td><td>13.74</td><td>0.460</td><td>0.573</td><td>0.806</td><td>421.83</td><td>0.983</td><td>0.991</td><td><b>1.000</b></td></tr>
-        <tr class="ours"><td><b>LEGO</b></td><td><b>15.52</b></td><td><b>0.530</b></td><td><b>0.545</b></td><td><b>0.819</b></td><td><b>332.41</b></td><td><b>0.985</b></td><td><b>0.992</b></td><td><b>1.000</b></td></tr>
+        <tr><td>Exo2Ego-V<sup>†</sup></td><td>14.43</td><td>0.523</td><td>0.642</td><td>0.762</td><td>1011.04</td><td>0.904</td><td>0.918</td><td><b>1.000</b></td></tr>
+        <tr><td>TrajectoryCrafter</td><td>13.72</td><td>0.393</td><td>0.617</td><td>0.757</td><td>965.71</td><td>0.951</td><td>0.976</td><td>0.995</td></tr>
+        <tr><td>Wan Fun Control</td><td>12.38</td><td>0.423</td><td>0.635</td><td>0.751</td><td>897.64</td><td>0.928</td><td>0.974</td><td><b>1.000</b></td></tr>
+        <tr><td>Wan VACE</td><td>13.92</td><td>0.498</td><td>0.599</td><td>0.780</td><td>960.92</td><td><b>0.981</b></td><td>0.982</td><td><b>1.000</b></td></tr>
+        <tr><td>EgoX</td><td>13.84</td><td>0.468</td><td>0.586</td><td>0.798</td><td>425.93</td><td>0.965</td><td>0.983</td><td><b>1.000</b></td></tr>
+        <tr class="ours"><td><b>LEGO</b></td><td><b>15.52</b></td><td><b>0.530</b></td><td><b>0.545</b></td><td><b>0.819</b></td><td><b>332.41</b></td><td>0.968</td><td><b>0.985</b></td><td><b>1.000</b></td></tr>
         <tr class="group"><td colspan="9">Nymeria</td></tr>
-        <tr><td>EgoX<sup>†</sup></td><td>11.64</td><td>0.451</td><td>0.637</td><td>0.804</td><td>296.98</td><td>0.984</td><td>0.993</td><td><b>1.000</b></td></tr>
-        <tr class="ours"><td><b>LEGO</b></td><td><b>15.23</b></td><td><b>0.534</b></td><td><b>0.561</b></td><td><b>0.821</b></td><td><b>210.27</b></td><td><b>0.988</b></td><td><b>0.994</b></td><td><b>1.000</b></td></tr>
+        <tr><td>TrajectoryCrafter</td><td>14.15</td><td>0.408</td><td>0.605</td><td>0.758</td><td>447.13</td><td>0.977</td><td><b>0.992</b></td><td>0.980</td></tr>
+        <tr><td>Wan Fun Control</td><td>12.69</td><td>0.427</td><td>0.647</td><td>0.771</td><td>374.55</td><td>0.946</td><td>0.985</td><td><b>1.000</b></td></tr>
+        <tr><td>Wan VACE</td><td>13.55</td><td>0.487</td><td>0.633</td><td>0.787</td><td>421.76</td><td><b>0.992</b></td><td>0.985</td><td>0.875</td></tr>
+        <tr><td>EgoX</td><td>9.73</td><td>0.412</td><td>0.683</td><td>0.805</td><td>329.51</td><td>0.963</td><td>0.988</td><td><b>1.000</b></td></tr>
+        <tr class="ours"><td><b>LEGO</b></td><td><b>15.23</b></td><td><b>0.534</b></td><td><b>0.561</b></td><td><b>0.821</b></td><td><b>210.27</b></td><td>0.977</td><td><b>0.992</b></td><td><b>1.000</b></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tnote">Both methods use weights trained on <span class="nw">Ego-Exo4D</span> only, with no fine-tuning. Each dataset has 200 test clips.</p>
+  <p class="tnote">All methods use weights trained on <span class="nw">Ego-Exo4D</span> only, with no fine-tuning. Each dataset has 200 test clips. <sup>†</sup>Exo2Ego-V cannot be run on Nymeria, which provides a single exocentric view.</p>
 </section>
 
 <section id="ablation">
